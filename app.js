@@ -2,7 +2,7 @@ import { createApp } from "vue";
 
 const API_URL = import.meta.env.DEV
   ? "http://127.0.0.1:8000/api/index.php"
-  : "/api/index.php";
+  : import.meta.env.VITE_API_URL || `${import.meta.env.BASE_URL}catalog.json`;
 
 function loadCart(availableProducts) {
   try {
@@ -198,7 +198,7 @@ createApp({
         }
       } catch (error) {
         console.error("Не вдалося завантажити каталог з API.", error);
-        this.productsError = "Не вдалося завантажити каталог. Перевірте, чи запущений PHP API.";
+        this.productsError = "Не вдалося завантажити каталог. Перевірте з'єднання із сервером.";
       } finally {
         this.productsLoading = false;
       }

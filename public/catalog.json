@@ -1,0 +1,148 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Apex Monza GT",
+      "category": "sport",
+      "categoryLabel": "Спорткар",
+      "price": 145000,
+      "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "3.1 с",
+        "640 к.с.",
+        "4.0L V8"
+      ],
+      "specLabels": [
+        "0–100",
+        "Потужність",
+        "Двигун"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Apex Volt Aero",
+      "category": "electric",
+      "categoryLabel": "Електромобіль",
+      "price": 110000,
+      "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "2.7 с",
+        "620 км",
+        "100 кВт"
+      ],
+      "specLabels": [
+        "0–100",
+        "Запас ходу",
+        "Батарея"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Apex Terra X-Force",
+      "category": "suv",
+      "categoryLabel": "Позашляховик",
+      "price": 128000,
+      "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "4.4 с",
+        "510 к.с.",
+        "AWD"
+      ],
+      "specLabels": [
+        "0–100",
+        "Потужність",
+        "Привід"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Apex Spectre S",
+      "category": "sport",
+      "categoryLabel": "Спорткар",
+      "price": 132000,
+      "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "3.4 с",
+        "580 к.с.",
+        "Biturbo"
+      ],
+      "specLabels": [
+        "0–100",
+        "Потужність",
+        "Двигун"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Apex Eon GT",
+      "category": "electric",
+      "categoryLabel": "Електромобіль",
+      "price": 98000,
+      "image": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "3.8 с",
+        "540 км",
+        "88 кВт"
+      ],
+      "specLabels": [
+        "0–100",
+        "Запас ходу",
+        "Батарея"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Apex Summit LX",
+      "category": "suv",
+      "categoryLabel": "Позашляховик",
+      "price": 154000,
+      "image": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "4.1 с",
+        "560 к.с.",
+        "AWD"
+      ],
+      "specLabels": [
+        "0–100",
+        "Потужність",
+        "Привід"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Apex Vortex R",
+      "category": "sport",
+      "categoryLabel": "Спорткар",
+      "price": 178000,
+      "image": "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "2.9 с",
+        "710 к.с.",
+        "V8 Twin Turbo"
+      ],
+      "specLabels": [
+        "0–100",
+        "Потужність",
+        "Двигун"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Apex Terra E",
+      "category": "electric",
+      "categoryLabel": "Електромобіль",
+      "price": 121000,
+      "image": "https://images.unsplash.com/photo-1592805723127-0047d6b3b8c5?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        "4.6 с",
+        "590 км",
+        "102 кВт"
+      ],
+      "specLabels": [
+        "0–100",
+        "Запас ходу",
+        "Батарея"
+      ]
+    }
+  ]
+}
