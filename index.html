@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0c10">
+    <title>Apex Motors — Автосалон</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div class="nav-container">
+          <button class="logo logo-button" type="button" @click="navigate('home')">
+            APEX<span class="logo-accent">MOTORS</span>
+          </button>
+          <button class="burger-icon" type="button" aria-label="Відкрити меню" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="nav-menu" :class="{ 'is-open': menuOpen }" aria-label="Головна навігація">
+            <button class="nav-tab-label" :class="{ active: currentPage === 'home' }" type="button" @click="navigate('home')">Головна</button>
+            <button class="nav-tab-label" :class="{ active: currentPage === 'catalog' }" type="button" @click="navigate('catalog')">Каталог авто</button>
+            <button class="nav-tab-label" :class="{ active: currentPage === 'services' }" type="button" @click="navigate('services')">Послуги та контакти</button>
+            <button class="nav-tab-label cart-nav-button" :class="{ active: currentPage === 'cart' }" type="button" @click="navigate('cart')">
+              Кошик <span class="cart-count" aria-label="Кількість товарів у кошику">{{ cartCount }}</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section v-if="currentPage === 'home'" class="page-section">
+          <div class="container hero">
+            <div class="hero-grid">
+              <div>
+                <span class="badge">Нова лінійка 2026</span>
+                <h1 class="hero-title">Майбутнє динаміки та розкоші</h1>
+                <p class="hero-desc">Відчуйте безкомпромісну потужність спортивних купе та інноваційність флагманських електрокарів. Оберіть свій Apex сьогодні.</p>
+                <div class="btn-group">
+                  <button class="btn btn-primary" type="button" @click="navigate('catalog')">Переглянути каталог</button>
+                  <button class="btn btn-outline" type="button" @click="navigate('services')">Запис на тест-драйв</button>
+                </div>
+              </div>
+              <div class="hero-img-box">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80" alt="Спортивний автомобіль Apex">
+              </div>
+            </div>
+          </div>
+          <div class="features-section">
+            <div class="container">
+              <h2 class="section-title">Чому обирають нас</h2>
+              <p class="section-subtitle">Стандарти якості офіційного імпортера</p>
+              <div class="features-grid">
+                <article class="feature-card"><span class="feature-icon">⚡</span><h3>Офіційна гарантія 5 років</h3><p class="muted-copy">Повна технічна підтримка та гарантійне обслуговування силових установок і батарей.</p></article>
+                <article class="feature-card"><span class="feature-icon">🛡️</span><h3>Сертифікований сервіс</h3><p class="muted-copy">Оригінальні деталі, комп'ютерна діагностика та сертифіковані інженери.</p></article>
+                <article class="feature-card"><span class="feature-icon">🏎️</span><h3>Програма Trade-In</h3><p class="muted-copy">Швидка оцінка вашого поточного авто та перерахунок вартості нового у шоурумі.</p></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section v-else-if="currentPage === 'catalog'" class="page-section">
+          <div class="container catalog-section">
+            <h1 class="section-title">Каталог моделей</h1>
+            <p class="section-subtitle">Оберіть свій клас автомобіля</p>
+            <div class="catalog-tools">
+              <label class="search-field">
+                <span class="sr-only">Пошук за назвою автомобіля</span>
+                <input v-model.trim="searchQuery" type="search" placeholder="Знайти модель..." aria-label="Пошук за назвою автомобіля">
+                <span aria-hidden="true">⌕</span>
+              </label>
+              <div class="filter-bar" aria-label="Фільтр за категорією">
+                <button v-for="category in categories" :key="category.value" class="filter-label" :class="{ selected: selectedCategory === category.value }" type="button" @click="selectedCategory = category.value">{{ category.label }}</button>
+              </div>
+            </div>
+            <p v-if="productsLoading" class="catalog-result" role="status">Завантаження каталогу...</p>
+            <p v-else-if="productsError" class="catalog-result" role="alert">
+              {{ productsError }}
+              <button class="continue-shopping" type="button" @click="loadProducts">Спробувати ще раз</button>
+            </p>
+            <p v-else class="catalog-result" aria-live="polite">Знайдено моделей: {{ filteredProducts.length }}</p>
+            <div v-if="filteredProducts.length" class="catalog-grid">
+              <product-card v-for="product in filteredProducts" :key="product.id" :product="product" @add-to-cart="addToCart"></product-card>
+            </div>
+            <div v-else-if="!productsLoading && !productsError" class="empty-state" role="status">
+              <span class="empty-icon" aria-hidden="true">⌕</span>
+              <h2>Нічого не знайдено</h2>
+              <p>Спробуйте змінити пошуковий запит або категорію.</p>
+              <button class="btn btn-outline" type="button" @click="resetFilters">Скинути фільтри</button>
+            </div>
+          </div>
+        </section>
+
+        <section v-else-if="currentPage === 'cart'" class="page-section">
+          <div class="container cart-page">
+            <h1 class="section-title">Ваш кошик</h1>
+            <p class="section-subtitle">Перевірте обрані автомобілі перед оформленням</p>
+            <div v-if="cart.length" class="cart-layout">
+              <div class="cart-items">
+                <cart-item v-for="item in cart" :key="item.id" :item="item" @change-quantity="changeQuantity" @remove="removeFromCart"></cart-item>
+              </div>
+              <aside class="cart-summary">
+                <h2>Підсумок</h2>
+                <div class="summary-row"><span>Автомобілі ({{ cartCount }})</span><span>{{ formatPrice(cartTotal) }}</span></div>
+                <div class="summary-total"><span>Разом</span><strong>{{ formatPrice(cartTotal) }}</strong></div>
+                <button class="btn btn-primary checkout-button" type="button" @click="navigate('services')">Залишити заявку</button>
+                <button class="continue-shopping" type="button" @click="navigate('catalog')">Продовжити покупки</button>
+              </aside>
+            </div>
+            <div v-else class="empty-state" role="status">
+              <span class="empty-icon" aria-hidden="true">♡</span>
+              <h2>Ваш кошик поки порожній</h2>
+              <p>Додайте модель з каталогу — і вона з'явиться тут.</p>
+              <button class="btn btn-primary" type="button" @click="navigate('catalog')">Перейти до каталогу</button>
+            </div>
+          </div>
+        </section>
+
+        <section v-else class="page-section">
+          <div class="container services-page">
+            <h1 class="section-title">Сервіс та запис на тест-драйв</h1>
+            <p class="section-subtitle">Отримайте персональну консультацію або протестуйте авто на треку</p>
+            <div class="services-grid">
+              <article class="service-box"><h2>🔩 Офіційне ТО</h2><p class="muted-copy">Повний регламентний огляд, діагностика гальмівної системи та оновлення ПЗ авто.</p></article>
+              <article class="service-box"><h2>⚡ Зарядні станції</h2><p class="muted-copy">Встановлення та підключення домашніх фірмових станцій швидкісного живлення Wallbox.</p></article>
+              <article class="service-box"><h2>💼 Фінансовий лізинг</h2><p class="muted-copy">Індивідуальні лізингові пропозиції від перевірених банківських партнерів.</p></article>
+            </div>
+            <div class="booking-grid">
+              <div>
+                <h2 class="booking-title">Забронювати виїзд</h2>
+                <p class="muted-copy booking-intro">Заповніть форму, і наш фахівець зв'яжеться з вами для уточнення дати тест-драйву.</p>
+                <form @submit.prevent="submitBooking">
+                  <div class="form-group"><label for="client-name">Ваше ім'я</label><input v-model.trim="booking.name" type="text" id="client-name" class="form-input" placeholder="Ваше ім'я" required></div>
+                  <div class="form-group"><label for="client-phone">Номер телефону</label><input v-model.trim="booking.phone" type="tel" id="client-phone" class="form-input" placeholder="+380 (99) 000-00-00" required></div>
+                  <div class="form-group"><label for="car-select">Оберіть модель</label><select v-model="booking.model" id="car-select" class="form-select"><option v-for="product in products" :key="product.id" :value="product.name">{{ product.name }}</option></select></div>
+                  <button type="submit" class="btn btn-primary checkout-button">Підтвердити запис</button>
+                  <p v-if="bookingMessage" class="booking-message" role="status">{{ bookingMessage }}</p>
+                </form>
+              </div>
+              <div class="contact-panel">
+                <h2 class="booking-title">Контактна інформація</h2>
+                <p class="muted-copy">Чекаємо на вас у нашому флагманському шоурумі щодня з 09:00 до 20:00.</p>
+                <div class="contacts-list">
+                  <div class="contact-item"><span aria-hidden="true">📍</span><div><strong>Адреса</strong><p class="muted-copy">м. Київ, Кільцева дорога, 110</p></div></div>
+                  <div class="contact-item"><span aria-hidden="true">📞</span><div><strong>Телефон</strong><p class="muted-copy">+380 (44) 123-45-67</p></div></div>
+                  <div class="contact-item"><span aria-hidden="true">✉️</span><div><strong>Електронна пошта</strong><p class="muted-copy">concierge@apexmotors.ua</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div v-if="announcement" class="toast-message" role="status" aria-live="polite">{{ announcement }}</div>
+      <footer class="footer">
+        <div class="container footer-content">
+          <div class="logo">APEX<span class="logo-accent">MOTORS</span></div>
+          <p>© 2026 Apex Motors. Усі права захищено.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
