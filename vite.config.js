@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS === "true" ? "/Website/" : "/",
   resolve: {
     alias: {
       vue: "vue/dist/vue.esm-bundler.js"
